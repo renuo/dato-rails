@@ -18,11 +18,12 @@ blocks:
       prologue:
         commands:
           - checkout --use-cache
-          - sem-version ruby $(cat .ruby-version) -f
-          - cache restore gems-$SEMAPHORE_AGENT_MACHINE_OS_IMAGE-$(cat .ruby-version)-$(checksum Gemfile.lock)
+          - export RUBY_VERSION=${RUBY_VERSION:-$(cat .ruby-version)}
+          - sem-version ruby $RUBY_VERSION -f
+          - cache restore gems-$SEMAPHORE_AGENT_MACHINE_OS_IMAGE-$RUBY_VERSION-$(checksum Gemfile.lock)
           - bundle config set path 'vendor/bundle'
           - bundle install -j 4
-          - cache store gems-$SEMAPHORE_AGENT_MACHINE_OS_IMAGE-$(cat .ruby-version)-$(checksum Gemfile.lock) vendor/bundle
+          - cache store gems-$SEMAPHORE_AGENT_MACHINE_OS_IMAGE-$RUBY_VERSION-$(checksum Gemfile.lock) vendor/bundle
       jobs:
         - name: lint
           commands:
@@ -30,6 +31,9 @@ blocks:
         - name: check
           commands:
             - bin/check
+          matrix:
+            - env_var: RUBY_VERSION
+              values: ["3.4.8", "4.0.10"]
 promotions:
   - name: release
     pipeline_file: release.yml

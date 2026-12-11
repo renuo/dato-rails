@@ -1,6 +1,7 @@
 Unreleased
 
 * File uploads detect the content type with Marcel. The `mimemagic` gem is no longer needed in your Gemfile.
+* Supports Ruby 4.
 
 0.12.1
 
