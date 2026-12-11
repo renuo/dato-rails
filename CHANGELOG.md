@@ -1,7 +1,11 @@
-Unreleased
+0.13.0
 
 * File uploads detect the content type with Marcel. The `mimemagic` gem is no longer needed in your Gemfile.
 * Supports Ruby 4.
+* `POST /dato/publish` rejects every request until a publish key is set (`DATO_PUBLISH_KEY` or `dato.publish_key`).
+  Before, it accepted any request when no key was set.
+* Fixes `ArgumentError` when structured text contains a link to another record, an inline block or an unknown node.
+* The gem no longer ships the `home/show` views of the test app.
 
 0.12.1
 

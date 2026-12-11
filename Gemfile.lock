@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    dato-rails (0.12.1)
+    dato-rails (0.13.0)
       gqli (>= 1)
       marcel (>= 1)
       rails (>= 8)
