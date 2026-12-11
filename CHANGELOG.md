@@ -1,3 +1,7 @@
+Unreleased
+
+* File uploads detect the content type with Marcel. The `mimemagic` gem is no longer needed in your Gemfile.
+
 0.12.1
 
 * Fixes an issue on config block.
